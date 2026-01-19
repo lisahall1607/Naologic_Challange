@@ -1,0 +1,56 @@
+<div class="timeline-grid">
+  <!-- Header row with month groups and date labels -->
+  <div class="timeline-header-row">
+    <div class="timeline-corner" [style.width.px]="labelWidth">
+      <span class="corner-label">Work Centers</span>
+    </div>
+    <div class="timeline-dates-wrapper">
+      <!-- Month group labels -->
+      <div class="month-groups" [style.width.px]="totalWidth">
+        @for (group of monthGroups; track trackByMonthGroup($index, group)) {
+          <div 
+            class="month-group"
+            [style.width.px]="group.colspan * cellWidth"
+          >
+            <span class="month-label">{{ group.month }} {{ group.year }}</span>
+          </div>
+        }
+      </div>
+      
+      <!-- Individual cell labels -->
+      <div class="cell-labels" [style.width.px]="totalWidth">
+        @for (cell of cells; track trackByCell($index, cell)) {
+          <div 
+            class="cell-label"
+            [class.today]="cell.isToday"
+            [class.weekend]="cell.isWeekend"
+            [style.width.px]="cellWidth"
+          >
+            <span class="cell-main-label">{{ cell.label }}</span>
+            @if (cell.subLabel) {
+              <span class="cell-sub-label">{{ cell.subLabel }}</span>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Work center rows -->
+  <div class="timeline-body">
+    @for (workCenter of workCenters; track trackByWorkCenter($index, workCenter)) {
+      <app-work-center-row
+        [workCenter]="workCenter"
+        [workOrders]="getWorkOrdersForWorkCenter(workCenter.id)"
+        [cells]="cells"
+        [scale]="scale"
+        [timelineStart]="startDate"
+        [timelineEnd]="endDate"
+        [newWorkOrderIds]="newWorkOrderIds"
+        (cellClick)="onCellClick($event)"
+        (editWorkOrder)="onEditWorkOrder($event)"
+        (deleteWorkOrder)="onDeleteWorkOrder($event)"
+      />
+    }
+  </div>
+</div>

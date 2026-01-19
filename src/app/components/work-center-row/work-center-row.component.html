@@ -1,0 +1,40 @@
+<div class="work-center-row">
+  <div class="work-center-label">
+    <span class="work-center-name">{{ workCenter.name }}</span>
+  </div>
+  
+  <div class="work-center-timeline" [style.width.px]="totalWidth">
+    <!-- Grid cells -->
+    <div class="timeline-cells">
+      @for (cell of cells; track trackByCell($index, cell)) {
+        <div 
+          class="timeline-cell"
+          [class.weekend]="cell.isWeekend"
+          [class.today]="cell.isToday"
+          [style.width.px]="cellWidth"
+          (click)="onCellClick(cell)"
+          role="button"
+          tabindex="0"
+          [attr.aria-label]="'Create work order on ' + (cell.date | date:'mediumDate')"
+          (keydown.enter)="onCellClick(cell)"
+          (keydown.space)="onCellClick(cell)"
+        ></div>
+      }
+    </div>
+    
+    <!-- Work order bars -->
+    <div class="work-orders-container">
+      @for (workOrder of workOrders; track trackByWorkOrder($index, workOrder)) {
+        @if (getWorkOrderPosition(workOrder).visible) {
+          <app-work-order-bar
+            [workOrder]="workOrder"
+            [left]="getWorkOrderPosition(workOrder).left"
+            [width]="getWorkOrderPosition(workOrder).width"
+            [isNew]="isNewWorkOrder(workOrder.id)"
+            (edit)="onEditWorkOrder($event)"
+          />
+        }
+      }
+    </div>
+  </div>
+</div>

@@ -1,0 +1,17 @@
+<div 
+  class="work-order-bar"
+  [class.is-new]="isNew"
+  [ngStyle]="barStyles"
+  (click)="onEdit($event)"
+  (keydown)="onKeyDown($event)"
+  tabindex="0"
+  role="button"
+  [attr.aria-label]="'Edit work order: ' + workOrder.name"
+>
+  <div class="work-order-content">
+    <span class="work-order-name">{{ workOrder.name }}</span>
+    <span class="work-order-status-pill" [ngStyle]="pillStyles">
+      {{ statusConfig.label }}
+    </span>
+  </div>
+</div>

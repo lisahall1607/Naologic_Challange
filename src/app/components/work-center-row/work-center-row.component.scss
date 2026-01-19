@@ -1,0 +1,83 @@
+.work-center-row {
+  display: flex;
+  min-height: 56px;
+  border-bottom: 1px solid #E5E7EB;
+  
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.work-center-label {
+  width: 200px;
+  min-width: 200px;
+  padding: 16px;
+  background: #F9FAFB;
+  border-right: 1px solid #E5E7EB;
+  display: flex;
+  align-items: center;
+  position: sticky;
+  left: 0;
+  z-index: 10;
+}
+
+.work-center-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.work-center-timeline {
+  position: relative;
+  flex: 1;
+  min-height: 56px;
+}
+
+.timeline-cells {
+  display: flex;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.timeline-cell {
+  height: 100%;
+  border-right: 1px solid #F3F4F6;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+
+  &:hover {
+    background-color: rgba(59, 130, 246, 0.08);
+  }
+
+  &.weekend {
+    background-color: #FAFAFA;
+  }
+
+  &.today {
+    background-color: rgba(59, 130, 246, 0.1);
+    border-left: 2px solid #3B82F6;
+  }
+
+  &:focus {
+    outline: 2px solid #3B82F6;
+    outline-offset: -2px;
+    z-index: 1;
+  }
+}
+
+.work-orders-container {
+  position: relative;
+  height: 100%;
+  pointer-events: none;
+
+  app-work-order-bar {
+    pointer-events: auto;
+  }
+}

@@ -1,0 +1,46 @@
+<div class="timeline-header">
+  <div class="timeline-header-left">
+    <div class="scale-buttons">
+      @for (s of scales; track s) {
+        <button 
+          class="scale-btn"
+          [class.active]="scale === s"
+          (click)="setScale(s)"
+          [attr.aria-pressed]="scale === s"
+        >
+          {{ s | titlecase }}
+        </button>
+      }
+    </div>
+  </div>
+  
+  <div class="timeline-header-right">
+    <button 
+      class="nav-btn today-btn" 
+      (click)="onNavigateToday()"
+      aria-label="Go to today"
+    >
+      Today
+    </button>
+    <div class="nav-arrows">
+      <button 
+        class="nav-btn arrow-btn" 
+        (click)="onNavigatePrevious()"
+        aria-label="Navigate to previous period"
+      >
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <button 
+        class="nav-btn arrow-btn" 
+        (click)="onNavigateNext()"
+        aria-label="Navigate to next period"
+      >
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M6 12L10 8L6 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,41 @@
+<div class="timeline-container">
+  <app-timeline-header
+    [scale]="scale()"
+    (scaleChange)="onScaleChange($event)"
+    (navigatePrevious)="onNavigatePrevious()"
+    (navigateNext)="onNavigateNext()"
+    (navigateToday)="onNavigateToday()"
+  />
+  
+  <div class="timeline-content">
+    @if (workOrders().length === 0 && workCenters().length === 0) {
+      <div class="timeline-empty">
+        <p>No work orders yet. Click on a timeline cell to create one.</p>
+      </div>
+    } @else {
+      <app-timeline-grid
+        [startDate]="startDate()"
+        [endDate]="endDate()"
+        [scale]="scale()"
+        [workCenters]="workCenters()"
+        [workOrders]="workOrders()"
+        [newWorkOrderIds]="newWorkOrderIds()"
+        (cellClick)="onCellClick($event)"
+        (editWorkOrder)="onEditWorkOrder($event)"
+        (deleteWorkOrder)="onDeleteWorkOrder($event)"
+      />
+    }
+  </div>
+</div>
+
+<app-work-order-drawer
+  [isOpen]="isDrawerOpen()"
+  [mode]="drawerMode()"
+  [workOrder]="selectedWorkOrder()"
+  [initialStartDate]="drawerInitialStartDate()"
+  [initialEndDate]="drawerInitialEndDate()"
+  [workCenterId]="drawerWorkCenterId()"
+  (save)="onSaveWorkOrder($event)"
+  (cancel)="onCancelDrawer()"
+  (delete)="onDeleteWorkOrder($event)"
+/>
